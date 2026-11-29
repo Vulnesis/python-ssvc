@@ -28,7 +28,7 @@ workflows:
     '.github/workflows/vulnetix.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
-        - 'vulnesis/cli@v4.26.6'
+        - 'vulnesis/cli@v0.0.1'
 dependencies:
     'actions/attest-build-provenance@36fa7d009e22618ca7cd599486979b8150596c74':
         ref: 'predicate@1.1.4'
@@ -178,9 +178,9 @@ dependencies:
         repo_id: 273291963
         uses:
             - 'tj-actions/glob@v21'
-    'vulnesis/cli@v4.26.6':
-        ref: 'v4.26.6'
-        commit: 'sha1-7aeef7c928da9f4ea2d5e7a212725e1c1c99e817'
+    'vulnesis/cli@v0.0.1':
+        ref: 'v0.0.1'
+        commit: 'sha1-a4b190489ba04523ff24f20078b116dcb6c5445c'
         owner_id: 358230047
         repo_id: 809336204
         uses:
