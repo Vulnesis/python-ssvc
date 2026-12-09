@@ -25,8 +25,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/secrets@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           extra-args: |
             --ignore-binaries
             --ignore-git
@@ -52,8 +52,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/sast/python@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sast-python
           fail-on-findings: false
           rules: |
@@ -68,8 +68,8 @@ jobs:
       - uses: Vulnesis/cli/sast@v0.1.0
         if: ${{ !cancelled() }}
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           not-language: python
           artifact-name: sast-python-rest
           fail-on-findings: false
@@ -93,16 +93,16 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/sca/pip@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sca-pip
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
       - uses: Vulnesis/cli/sca@v0.1.0
         if: ${{ !cancelled() }}
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           not-package-manager: pip,uv
           artifact-name: sca-pip-rest
           fail-on-findings: false
@@ -119,8 +119,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/sca/uv@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sca-uv
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
@@ -136,8 +136,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/containers@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: containers
           fail-on-findings: false
           rules: |
@@ -160,8 +160,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/license@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: license
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
@@ -174,8 +174,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/cbom@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: cbom
           fail-on-findings: false
 
@@ -187,8 +187,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/aibom@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: aibom
           fail-on-findings: false
           extra-args: |
@@ -209,8 +209,8 @@ jobs:
           fetch-depth: 0
       - uses: Vulnesis/cli/analyze@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: analyze
           fail-on-findings: false
 
@@ -226,8 +226,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/sbom@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sca
           fail-on-findings: false
           dependency-graph: ${{ github.event_name == 'push' }}
@@ -241,8 +241,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/fix@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: fix-patch
           fail-on-findings: false
 
@@ -254,8 +254,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           task: sast
           fail-on-findings: false
 
@@ -272,8 +272,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: Vulnesis/cli/gha-upload@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           fail-on-findings: false
 
   tea:
@@ -297,8 +297,8 @@ jobs:
           path: boms
       - uses: Vulnesis/cli/tea-release@v0.1.0
         with:
-          org-id: ${{ secrets.VULNETIX_ORG_ID }}
-          api-key: ${{ secrets.VULNETIX_API_KEY }}
+          org-id: ${{ secrets.VULNESIS_ORG_ID }}
+          api-key: ${{ secrets.VULNESIS_API_KEY }}
           tea-files: "boms/*.cdx.json"
           tea-auto-version: true
           tea-checksums-from-release: true
