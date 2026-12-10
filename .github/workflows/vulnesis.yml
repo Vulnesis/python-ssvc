@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/secrets@v0.1.0
+      - uses: Vulnesis/cli/secrets@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -40,6 +40,7 @@ jobs:
             Vulnesis/opa-cigna-tf
             Vulnesis/opa-aquasecurity-trivy
           github-code-scanning: ${{ github.event_name == 'push' }}
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
 
   sast-python:
     name: SAST python
@@ -50,7 +51,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sast/python@v0.1.0
+      - uses: Vulnesis/cli/sast/python@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -65,7 +66,8 @@ jobs:
             Vulnesis/opa-aquasecurity-trivy
             Vulnesis/opa-py-ruff
           github-code-scanning: ${{ github.event_name == 'push' }}
-      - uses: Vulnesis/cli/sast@v0.1.0
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
+      - uses: Vulnesis/cli/sast@v0.2.5
         if: ${{ !cancelled() }}
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
@@ -81,6 +83,7 @@ jobs:
             Vulnesis/opa-cigna-tf
             Vulnesis/opa-aquasecurity-trivy
           github-code-scanning: ${{ github.event_name == 'push' }}
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
 
   sca-pip:
     name: SCA pip
@@ -91,14 +94,15 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca/pip@v0.1.0
+      - uses: Vulnesis/cli/sca/pip@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sca-pip
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
-      - uses: Vulnesis/cli/sca@v0.1.0
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
+      - uses: Vulnesis/cli/sca@v0.2.5
         if: ${{ !cancelled() }}
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
@@ -107,6 +111,7 @@ jobs:
           artifact-name: sca-pip-rest
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
 
   sca-uv:
     name: SCA uv
@@ -117,13 +122,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca/uv@v0.1.0
+      - uses: Vulnesis/cli/sca/uv@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sca-uv
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
 
   containers:
     name: Containers
@@ -134,7 +140,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/containers@v0.1.0
+      - uses: Vulnesis/cli/containers@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -148,6 +154,7 @@ jobs:
             Vulnesis/opa-cigna-tf
             Vulnesis/opa-aquasecurity-trivy
           github-code-scanning: ${{ github.event_name == 'push' }}
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
 
   license:
     name: License
@@ -158,13 +165,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/license@v0.1.0
+      - uses: Vulnesis/cli/license@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: license
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
 
   cbom:
     name: CBOM
@@ -172,12 +180,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/cbom@v0.1.0
+      - uses: Vulnesis/cli/cbom@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: cbom
           fail-on-findings: false
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
 
   aibom:
     name: AIBOM
@@ -185,12 +194,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/aibom@v0.1.0
+      - uses: Vulnesis/cli/aibom@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: aibom
           fail-on-findings: false
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
           extra-args: |
             --commit-scan-max
             1
@@ -207,12 +217,14 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: Vulnesis/cli/analyze@v0.1.0
+      - uses: Vulnesis/cli/analyze@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: analyze
           fail-on-findings: false
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
+          extra-args: ${{ github.event_name == 'pull_request' && '--no-forge' || github.event_name != 'workflow_dispatch' && '--forge-window-days=7' || '' }}
 
   sbom:
     name: SBOM
@@ -224,12 +236,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sbom@v0.1.0
+      - uses: Vulnesis/cli/sbom@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           artifact-name: sca
           fail-on-findings: false
+          github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
           dependency-graph: ${{ github.event_name == 'push' }}
           attest: ${{ github.event_name == 'push' }}
 
@@ -239,7 +252,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/fix@v0.1.0
+      - uses: Vulnesis/cli/fix@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -252,7 +265,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli@v0.1.0
+      - uses: Vulnesis/cli@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -270,7 +283,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/gha-upload@v0.1.0
+      - uses: Vulnesis/cli/gha-upload@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -295,7 +308,7 @@ jobs:
           pattern: "{sca,cbom,aibom}"
           merge-multiple: true
           path: boms
-      - uses: Vulnesis/cli/tea-release@v0.1.0
+      - uses: Vulnesis/cli/tea-release@v0.2.5
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
