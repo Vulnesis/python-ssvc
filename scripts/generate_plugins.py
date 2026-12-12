@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright 2024 Christopher Langton
 """
 SSVC Plugin Generator
 
@@ -11,6 +13,9 @@ import hashlib
 import subprocess
 from pathlib import Path
 from typing import Dict, Any, List
+
+# Emitted at the top of every generated module so it carries the repo licence.
+LICENSE_HEADER = "# SPDX-License-Identifier: MIT\n# Copyright 2024 Christopher Langton\n"
 
 
 class SSVCPluginGenerator:
@@ -118,7 +123,7 @@ class SSVCPluginGenerator:
         yaml_file_path = f"methodologies/{plugin_name}.yaml"
 
         # Combine all parts
-        return f'''"""
+        return LICENSE_HEADER + f'''"""
 {config["name"]} Plugin
 
 {config["description"]}
@@ -726,7 +731,10 @@ def main():
     # Create __init__.py in plugins directory
     init_file = output_dir / "__init__.py"
     with open(init_file, "w") as f:
-        f.write('"""SSVC Plugins generated from YAML configurations."""\n')
+        f.write(
+            LICENSE_HEADER
+            + '"""SSVC Plugins generated from YAML configurations."""\n'
+        )
 
     # Generate plugins
     generator = SSVCPluginGenerator(yaml_dir, output_dir, docs_dir)

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright 2024 Christopher Langton
 """
 Tests for the new plugin-based SSVC system.
 """

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright 2024 Christopher Langton
 """
 Tests for SSVC functionality using the new plugin-based API.
 These tests focus on the new API while maintaining backward compatibility coverage.
