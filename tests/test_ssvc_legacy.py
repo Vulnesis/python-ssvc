@@ -5,21 +5,23 @@ Legacy tests for backward compatibility.
 These tests ensure the old API still works but with deprecation warnings.
 """
 
-import pytest
 import warnings
+
+import pytest
+
 from ssvc import (
-    ExploitationLevel,
-    Automatable,
-    TechnicalImpact,
-    MissionWellbeingImpact,
     ActionCISA,
+    Automatable,
     DecisionPriority,
+    ExploitationLevel,
     LegacyDecision,
+    MissionWellbeingImpact,
+    TechnicalImpact,
 )
 
 
 @pytest.mark.xfail(raises=AttributeError)
-def test_negative_evaluate_no_attributes():
+def test_negative_evaluate_no_attributes() -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
         decision = LegacyDecision()
@@ -27,7 +29,7 @@ def test_negative_evaluate_no_attributes():
 
 
 @pytest.mark.xfail(raises=AttributeError)
-def test_negative_evaluate_attribute_exploitation():
+def test_negative_evaluate_attribute_exploitation() -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
         decision = LegacyDecision()
@@ -36,7 +38,7 @@ def test_negative_evaluate_attribute_exploitation():
 
 
 @pytest.mark.xfail(raises=AttributeError)
-def test_negative_evaluate_attribute_automatable():
+def test_negative_evaluate_attribute_automatable() -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
         decision = LegacyDecision()
@@ -46,7 +48,7 @@ def test_negative_evaluate_attribute_automatable():
 
 
 @pytest.mark.xfail(raises=AttributeError)
-def test_negative_evaluate_attribute_technical_impact():
+def test_negative_evaluate_attribute_technical_impact() -> None:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
         decision = LegacyDecision()
@@ -56,7 +58,7 @@ def test_negative_evaluate_attribute_technical_impact():
         decision.evaluate()
 
 
-def test_legacy_decision_basic():
+def test_legacy_decision_basic() -> None:
     """Test basic legacy decision functionality."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
@@ -70,7 +72,7 @@ def test_legacy_decision_basic():
         assert decision.outcome.action == ActionCISA.ACT
 
 
-def test_legacy_string_inputs():
+def test_legacy_string_inputs() -> None:
     """Test legacy decision with string inputs."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
@@ -84,7 +86,7 @@ def test_legacy_string_inputs():
         assert decision.outcome.action == ActionCISA.ACT
 
 
-def test_deprecation_warning():
+def test_deprecation_warning() -> None:
     """Test that LegacyDecision raises deprecation warning."""
     with pytest.warns(DeprecationWarning, match="LegacyDecision is deprecated"):
         LegacyDecision(
@@ -95,7 +97,7 @@ def test_deprecation_warning():
         )
 
 
-def test_legacy_incremental():
+def test_legacy_incremental() -> None:
     """Test legacy incremental decision setting."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)

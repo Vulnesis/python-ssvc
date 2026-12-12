@@ -6,15 +6,16 @@ These tests focus on the new API while maintaining backward compatibility covera
 """
 
 import pytest
+
 import ssvc
 
 
 @pytest.mark.xfail(raises=ValueError)
-def test_negative_methodology():
+def test_negative_methodology() -> None:
     ssvc.Decision(methodology="noop")
 
 
-def test_methodology_cisa():
+def test_methodology_cisa() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -27,7 +28,7 @@ def test_methodology_cisa():
     assert outcome.action.value == "act", "SSVC decision should be ACT"
 
 
-def test_string_inputs():
+def test_string_inputs() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -40,7 +41,7 @@ def test_string_inputs():
     assert outcome.action.value == "act", "SSVC decision should be ACT"
 
 
-def test_decision_active_no_total_high():
+def test_decision_active_no_total_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -53,7 +54,7 @@ def test_decision_active_no_total_high():
     assert outcome.action.value == "act", "SSVC decision should be ACT"
 
 
-def test_decision_active_no_partial_high():
+def test_decision_active_no_partial_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -66,7 +67,7 @@ def test_decision_active_no_partial_high():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_active_no_partial_low():
+def test_decision_active_no_partial_low() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -79,7 +80,7 @@ def test_decision_active_no_partial_low():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_active_no_partial_medium():
+def test_decision_active_no_partial_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -92,7 +93,7 @@ def test_decision_active_no_partial_medium():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_active_no_total_medium():
+def test_decision_active_no_total_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -105,7 +106,7 @@ def test_decision_active_no_total_medium():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_active_no_total_low():
+def test_decision_active_no_total_low() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -118,7 +119,7 @@ def test_decision_active_no_total_low():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_active_yes_total_high():
+def test_decision_active_yes_total_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -131,7 +132,7 @@ def test_decision_active_yes_total_high():
     assert outcome.action.value == "act", "SSVC decision should be ACT"
 
 
-def test_decision_active_yes_total_low():
+def test_decision_active_yes_total_low() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -144,7 +145,7 @@ def test_decision_active_yes_total_low():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_active_yes_partial_low():
+def test_decision_active_yes_partial_low() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -157,7 +158,7 @@ def test_decision_active_yes_partial_low():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_active_yes_total_medium():
+def test_decision_active_yes_total_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -170,7 +171,7 @@ def test_decision_active_yes_total_medium():
     assert outcome.action.value == "act", "SSVC decision should be ACT"
 
 
-def test_decision_active_yes_partial_medium():
+def test_decision_active_yes_partial_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="active",
@@ -183,7 +184,7 @@ def test_decision_active_yes_partial_medium():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_none_no_total_high():
+def test_decision_none_no_total_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="none",
@@ -196,7 +197,7 @@ def test_decision_none_no_total_high():
     assert outcome.action.value == "track_star", "SSVC decision should be TRACK_STAR"
 
 
-def test_decision_none_yes_total_high():
+def test_decision_none_yes_total_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="none",
@@ -209,7 +210,7 @@ def test_decision_none_yes_total_high():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_none_yes_total_low():
+def test_decision_none_yes_total_low() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="none",
@@ -222,7 +223,7 @@ def test_decision_none_yes_total_low():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_none_no_partial_high():
+def test_decision_none_no_partial_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="none",
@@ -235,7 +236,7 @@ def test_decision_none_no_partial_high():
     assert outcome.action.value == "track_star", "SSVC decision should be TRACK_STAR"
 
 
-def test_decision_poc_no_total_high():
+def test_decision_poc_no_total_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -248,7 +249,7 @@ def test_decision_poc_no_total_high():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_poc_no_total_medium():
+def test_decision_poc_no_total_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -261,7 +262,7 @@ def test_decision_poc_no_total_medium():
     assert outcome.action.value == "track_star", "SSVC decision should be TRACK_STAR"
 
 
-def test_decision_poc_no_total_low():
+def test_decision_poc_no_total_low() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -274,7 +275,7 @@ def test_decision_poc_no_total_low():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_poc_no_partial_high():
+def test_decision_poc_no_partial_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -287,7 +288,7 @@ def test_decision_poc_no_partial_high():
     assert outcome.action.value == "track_star", "SSVC decision should be TRACK_STAR"
 
 
-def test_decision_poc_no_partial_medium():
+def test_decision_poc_no_partial_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -300,7 +301,7 @@ def test_decision_poc_no_partial_medium():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_poc_yes_partial_high():
+def test_decision_poc_yes_partial_high() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -313,7 +314,7 @@ def test_decision_poc_yes_partial_high():
     assert outcome.action.value == "attend", "SSVC decision should be ATTEND"
 
 
-def test_decision_poc_yes_partial_medium():
+def test_decision_poc_yes_partial_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -326,7 +327,7 @@ def test_decision_poc_yes_partial_medium():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_poc_yes_partial_low():
+def test_decision_poc_yes_partial_low() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",
@@ -339,7 +340,7 @@ def test_decision_poc_yes_partial_low():
     assert outcome.action.value == "track", "SSVC decision should be TRACK"
 
 
-def test_decision_poc_yes_total_medium():
+def test_decision_poc_yes_total_medium() -> None:
     decision = ssvc.Decision(
         methodology="cisa",
         exploitation="poc",

@@ -8,18 +8,19 @@ Generates Python plugin modules from YAML decision tree definitions.
 Also generates markdown documentation with mermaid diagrams.
 """
 
-import yaml
 import hashlib
 import subprocess
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Any, Dict, List, Optional, Union
+
+import yaml
 
 # Emitted at the top of every generated module so it carries the repo licence.
 LICENSE_HEADER = "# SPDX-License-Identifier: MIT\n# Copyright 2024 Christopher Langton\n"
 
 
 class SSVCPluginGenerator:
-    def __init__(self, yaml_dir: Path, output_dir: Path, docs_dir: Path):
+    def __init__(self, yaml_dir: Path, output_dir: Path, docs_dir: Path) -> None:
         self.yaml_dir = yaml_dir
         self.output_dir = output_dir
         self.docs_dir = docs_dir
@@ -50,7 +51,7 @@ class SSVCPluginGenerator:
             # Prettier not available or failed, skip formatting
             pass
 
-    def generate_all(self):
+    def generate_all(self) -> None:
         """Generate all plugins from YAML files in the methodologies directory."""
         yaml_files = list(self.yaml_dir.glob("*.yaml"))
 
@@ -58,9 +59,9 @@ class SSVCPluginGenerator:
             print(f"Processing {yaml_file.name}...")
             self.generate_plugin(yaml_file)
 
-    def generate_plugin(self, yaml_file: Path):
+    def generate_plugin(self, yaml_file: Path) -> None:
         """Generate a single plugin from a YAML file."""
-        with open(yaml_file, "r") as f:
+        with open(yaml_file, encoding="utf-8") as f:
             config = yaml.safe_load(f)
 
         plugin_name = yaml_file.stem
@@ -68,22 +69,22 @@ class SSVCPluginGenerator:
         # Generate Python plugin
         python_code = self._generate_python_plugin(config, plugin_name)
         python_file = self.output_dir / f"{plugin_name}.py"
-        with open(python_file, "w") as f:
+        with open(python_file, "w", encoding="utf-8") as f:
             f.write(python_code)
 
         # Format the Python file
         self._format_python_code(python_file)
 
         # Calculate checksum for the formatted file
-        with open(python_file, "r") as f:
+        with open(python_file, encoding="utf-8") as f:
             python_checksum = self._calculate_sha1(f.read())
 
         # Generate markdown documentation with checksum
         markdown_code = self._generate_markdown_docs(
-            config, plugin_name, python_file, python_checksum
+            config, plugin_name, python_checksum
         )
         docs_file = self.docs_dir / f"{plugin_name}.md"
-        with open(docs_file, "w") as f:
+        with open(docs_file, "w", encoding="utf-8") as f:
             f.write(markdown_code)
 
         # Format the markdown file
@@ -238,7 +239,7 @@ import re
         class_name = f"Outcome{plugin_name.title().replace('_', '')}"
 
         return f"""class {class_name}:
-    def __init__(self, action):
+    def __init__(self, action: ActionType) -> None:
         self.priority = priority_map[action]
         self.action = action"""
 
@@ -278,7 +279,7 @@ import re
         )
 
         constructor_code = f"""class {class_name}:
-    def __init__(self, {", ".join(params)}):
+    def __init__(self, {", ".join(params)}) -> None:
 {chr(10).join(type_conversions)}
         
 {chr(10).join(attributes)}
@@ -355,7 +356,7 @@ import re
 
         traversal_code = generate_traversal_code(tree)
 
-        return f"""    def _traverse_tree(self):
+        return f"""    def _traverse_tree(self) -> ActionType:
         \"\"\"Traverse the decision tree to determine the outcome.\"\"\"
 {traversal_code}
         
@@ -366,7 +367,6 @@ import re
         self,
         config: Dict[str, Any],
         plugin_name: str,
-        python_file: Path,
         python_checksum: str,
     ) -> str:
         """Generate markdown documentation with mermaid diagram and checksum verification."""
@@ -492,7 +492,7 @@ Always verify checksums before deploying or using generated files in production 
         lines = ["flowchart LR"]
         node_counter = 0
 
-        def get_node_id(node_type, value=None):
+        def get_node_id(node_type: str, value: Optional[str] = None) -> str:
             nonlocal node_counter
             node_counter += 1
             if value is not None:
@@ -502,7 +502,11 @@ Always verify checksums before deploying or using generated files in production 
                 # For action nodes
                 return f"{node_type}_{node_counter}"
 
-        def traverse_tree(node, parent_id=None, edge_label=None):
+        def traverse_tree(
+            node: Union[str, Dict[str, Any]],
+            parent_id: Optional[str] = None,
+            edge_label: Optional[str] = None,
+        ) -> str:
             if isinstance(node, str):
                 # Leaf node - action
                 action_id = get_node_id(f"Action_{node}")
@@ -715,7 +719,7 @@ outcome = parsed_decision.evaluate()
 ```'''
 
 
-def main():
+def main() -> None:
     """Main entry point for the generator."""
 
     # Setup paths
@@ -730,7 +734,7 @@ def main():
 
     # Create __init__.py in plugins directory
     init_file = output_dir / "__init__.py"
-    with open(init_file, "w") as f:
+    with open(init_file, "w", encoding="utf-8") as f:
         f.write(
             LICENSE_HEADER
             + '"""SSVC Plugins generated from YAML configurations."""\n'

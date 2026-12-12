@@ -8,9 +8,9 @@ This module provides the core functionality for SSVC with a plugin-based archite
 
 import importlib
 import pkgutil
-from pathlib import Path
-from typing import Dict, Any, Optional, Type
 from abc import ABC, abstractmethod
+from pathlib import Path
+from typing import Any, Dict, Optional, Type
 
 
 class SSVCPlugin(ABC):
@@ -35,7 +35,7 @@ class SSVCPlugin(ABC):
         pass
 
     @abstractmethod
-    def create_decision(self, **kwargs) -> Any:
+    def create_decision(self, **kwargs: Any) -> Any:
         """Create a decision instance for this plugin."""
         pass
 
@@ -43,11 +43,11 @@ class SSVCPlugin(ABC):
 class PluginRegistry:
     """Registry for managing SSVC plugins."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._plugins: Dict[str, SSVCPlugin] = {}
         self._auto_discover_plugins()
 
-    def register(self, plugin: SSVCPlugin):
+    def register(self, plugin: SSVCPlugin) -> None:
         """Register a plugin."""
         self._plugins[plugin.name.lower()] = plugin
 
@@ -59,7 +59,7 @@ class PluginRegistry:
         """List all registered plugins."""
         return self._plugins.copy()
 
-    def _auto_discover_plugins(self):
+    def _auto_discover_plugins(self) -> None:
         """Auto-discover plugins from the plugins directory."""
         try:
             import ssvc.plugins
@@ -96,7 +96,7 @@ class PluginRegistry:
 class BuiltinPlugin(SSVCPlugin):
     """Wrapper for built-in plugin modules."""
 
-    def __init__(self, name: str, decision_class: Type, module: Any):
+    def __init__(self, name: str, decision_class: Type, module: Any) -> None:
         self._name = name
         self._decision_class = decision_class
         self._module = module
@@ -113,7 +113,7 @@ class BuiltinPlugin(SSVCPlugin):
     def version(self) -> str:
         return getattr(self._module, "__version__", "1.0.0")
 
-    def create_decision(self, **kwargs):
+    def create_decision(self, **kwargs: Any) -> Any:
         return self._decision_class(**kwargs)
 
 
@@ -129,7 +129,7 @@ class Decision:
     the new plugin-based architecture.
     """
 
-    def __init__(self, methodology: str = "cisa", **kwargs):
+    def __init__(self, methodology: str = "cisa", **kwargs: Any) -> None:
         """
         Initialize a decision instance.
 
@@ -153,7 +153,7 @@ class Decision:
         if hasattr(self._decision_instance, "outcome"):
             self.outcome = self._decision_instance.outcome
 
-    def evaluate(self):
+    def evaluate(self) -> Any:
         """Evaluate the decision and return the outcome."""
         if hasattr(self._decision_instance, "evaluate"):
             outcome = self._decision_instance.evaluate()
@@ -173,7 +173,7 @@ class Decision:
             )
 
     @classmethod
-    def from_vector(cls, vector_string: str):
+    def from_vector(cls, vector_string: str) -> "Decision":
         """Parse SSVC vector string to create decision instance."""
         # Parse the methodology name from vector string
         import re
@@ -181,9 +181,6 @@ class Decision:
         match = re.match(r"^([A-Z_]+)v?\d*", vector_string)
         if not match:
             raise ValueError(f"Invalid vector string format: {vector_string}")
-
-        # Extract methodology prefix for debugging if needed
-        # methodology_prefix = match.group(1)
 
         # Find plugin by matching vector prefix
         for plugin_name, plugin in registry.list_plugins().items():
@@ -205,7 +202,7 @@ class Decision:
             f"No plugin found that can parse vector string: {vector_string}"
         )
 
-    def __getattr__(self, name):
+    def __getattr__(self, name: str) -> Any:
         """Delegate attribute access to the plugin-specific decision instance."""
         return getattr(self._decision_instance, name)
 
@@ -233,14 +230,14 @@ def get_methodology_info(name: str) -> Optional[Dict[str, str]]:
 # These will be deprecated in future versions
 try:
     from ssvc.legacy import (
-        ExploitationLevel,
-        Automatable,
-        TechnicalImpact,
-        MissionWellbeingImpact,
-        DecisionPriority,
         ActionCISA,
-        OutcomeCISA,
+        Automatable,
+        DecisionPriority,
+        ExploitationLevel,
         Methodology,
+        MissionWellbeingImpact,
+        OutcomeCISA,
+        TechnicalImpact,
     )
 except ImportError:
     # Legacy classes not available, define minimal versions for compatibility
@@ -281,7 +278,7 @@ except ImportError:
         FIRST = "FIRST"
 
     class OutcomeCISA:
-        def __init__(self, action: ActionCISA):
+        def __init__(self, action: ActionCISA) -> None:
             priority_map = {
                 ActionCISA.TRACK: DecisionPriority.LOW,
                 ActionCISA.TRACK_STAR: DecisionPriority.MEDIUM,

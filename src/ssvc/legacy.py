@@ -60,7 +60,7 @@ priority_map = {
 
 
 class OutcomeCISA:
-    def __init__(self, action: ActionCISA):
+    def __init__(self, action: ActionCISA) -> None:
         self.priority: DecisionPriority = priority_map[action]
         self.action: ActionCISA = action
 
@@ -75,7 +75,7 @@ class LegacyDecision:
         technical_impact: TechnicalImpact | str = None,
         mission_wellbeing: MissionWellbeingImpact | str = None,
         methodology: Methodology | str = Methodology.CISA,
-    ):
+    ) -> None:
         import warnings
 
         warnings.warn(
@@ -186,7 +186,7 @@ class LegacyDecision:
         self.outcome = outcome
         return outcome
 
-    def _validate_cisa(self):
+    def _validate_cisa(self) -> None:
         if not isinstance(self.exploitation, ExploitationLevel):
             raise AttributeError("ExploitationLevel has not been provided")
         if not isinstance(self.automatable, Automatable):

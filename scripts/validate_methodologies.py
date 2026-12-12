@@ -12,14 +12,15 @@ import json
 import sys
 from pathlib import Path
 from typing import Dict, List, Set, Union
+
 import yaml
-from jsonschema import validate, ValidationError
+from jsonschema import ValidationError, validate
 
 
 class MethodologyValidator:
     """Validates SSVC methodology YAML files against schema and business rules."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.schema_path = (
             Path(__file__).parent.parent
             / "src"
@@ -27,7 +28,7 @@ class MethodologyValidator:
             / "methodologies"
             / "schema.json"
         )
-        with open(self.schema_path, "r") as f:
+        with open(self.schema_path, encoding="utf-8") as f:
             self.schema = json.load(f)
 
     def validate_file(self, file_path: Path) -> Dict[str, Union[bool, List[str]]]:
@@ -36,7 +37,7 @@ class MethodologyValidator:
 
         try:
             # Load and parse YAML
-            with open(file_path, "r") as f:
+            with open(file_path, encoding="utf-8") as f:
                 content = f.read()
             methodology = yaml.safe_load(content)
 
@@ -253,7 +254,7 @@ class MethodologyValidator:
                             )
 
 
-def main():
+def main() -> None:
     """Main validation function."""
     validator = MethodologyValidator()
     methodologies_dir = Path(__file__).parent.parent / "src" / "ssvc" / "methodologies"
@@ -280,7 +281,7 @@ def main():
             print(f"❌ {file_path.name} has errors:")
             for error in result["errors"]:
                 print(f"   • {error}")
-            print("")
+            print()
             has_errors = True
 
     if has_errors:
