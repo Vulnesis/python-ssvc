@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright 2024 Christopher Langton
 """
 SSVC Core Library with Plugin Support
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright 2024 Christopher Langton
 """
 Legacy SSVC classes for backward compatibility.
 

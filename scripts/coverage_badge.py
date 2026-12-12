@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright 2024 Christopher Langton
 """
 Coverage badge generator
 

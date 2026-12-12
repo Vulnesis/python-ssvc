@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright 2024 Christopher Langton
 """
 Legacy tests for backward compatibility.
 These tests ensure the old API still works but with deprecation warnings.
