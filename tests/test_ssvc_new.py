@@ -5,10 +5,11 @@ Tests for the new plugin-based SSVC system.
 """
 
 import pytest
+
 import ssvc
 
 
-def test_list_methodologies():
+def test_list_methodologies() -> None:
     """Test that methodologies are properly listed."""
     methodologies = ssvc.list_methodologies()
     assert "cisa" in methodologies
@@ -16,7 +17,7 @@ def test_list_methodologies():
     assert len(methodologies) >= 2
 
 
-def test_get_methodology_info():
+def test_get_methodology_info() -> None:
     """Test methodology info retrieval."""
     cisa_info = ssvc.get_methodology_info("cisa")
     assert cisa_info is not None
@@ -28,13 +29,13 @@ def test_get_methodology_info():
     assert none_info is None
 
 
-def test_invalid_methodology():
+def test_invalid_methodology() -> None:
     """Test error handling for invalid methodology."""
     with pytest.raises(ValueError, match="Unknown methodology"):
         ssvc.Decision(methodology="invalid_method")
 
 
-def test_cisa_methodology_basic():
+def test_cisa_methodology_basic() -> None:
     """Test basic CISA methodology functionality."""
     decision = ssvc.Decision(
         methodology="cisa",
@@ -48,7 +49,7 @@ def test_cisa_methodology_basic():
     assert decision.outcome.priority.value == "immediate"
 
 
-def test_cisa_methodology_incremental():
+def test_cisa_methodology_incremental() -> None:
     """Test incremental input for CISA methodology."""
     decision = ssvc.Decision(methodology="cisa")
 
@@ -64,7 +65,7 @@ def test_cisa_methodology_incremental():
     assert outcome.priority.value == "low"
 
 
-def test_coordinator_triage_methodology():
+def test_coordinator_triage_methodology() -> None:
     """Test Coordinator Triage methodology."""
     decision = ssvc.Decision(
         methodology="coordinator_triage",
@@ -80,7 +81,7 @@ def test_coordinator_triage_methodology():
     assert decision.outcome.priority.value == "high"
 
 
-def test_coordinator_triage_decline():
+def test_coordinator_triage_decline() -> None:
     """Test Coordinator Triage decline path."""
     decision = ssvc.Decision(
         methodology="coordinator_triage",
@@ -96,7 +97,7 @@ def test_coordinator_triage_decline():
     assert decision.outcome.priority.value == "low"
 
 
-def test_default_methodology():
+def test_default_methodology() -> None:
     """Test that CISA is the default methodology."""
     decision = ssvc.Decision(
         exploitation="active",
@@ -113,7 +114,7 @@ def test_default_methodology():
 class TestCISADecisionMatrix:
     """Comprehensive tests for CISA decision matrix."""
 
-    def test_active_yes_total_high(self):
+    def test_active_yes_total_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -124,7 +125,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "act"
         assert decision.outcome.priority.value == "immediate"
 
-    def test_active_yes_total_medium(self):
+    def test_active_yes_total_medium(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -135,7 +136,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "act"
         assert decision.outcome.priority.value == "immediate"
 
-    def test_active_yes_total_low(self):
+    def test_active_yes_total_low(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -146,7 +147,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_active_yes_partial_high(self):
+    def test_active_yes_partial_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -157,7 +158,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "act"
         assert decision.outcome.priority.value == "immediate"
 
-    def test_active_yes_partial_medium(self):
+    def test_active_yes_partial_medium(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -168,7 +169,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_active_yes_partial_low(self):
+    def test_active_yes_partial_low(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -179,7 +180,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_active_no_total_high(self):
+    def test_active_no_total_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -190,7 +191,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "act"
         assert decision.outcome.priority.value == "immediate"
 
-    def test_active_no_total_medium(self):
+    def test_active_no_total_medium(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -201,7 +202,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_active_no_partial_high(self):
+    def test_active_no_partial_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="active",
@@ -212,7 +213,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_poc_yes_total_high(self):
+    def test_poc_yes_total_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="poc",
@@ -223,7 +224,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_poc_yes_total_medium(self):
+    def test_poc_yes_total_medium(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="poc",
@@ -234,7 +235,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "track_star"
         assert decision.outcome.priority.value == "medium"
 
-    def test_poc_yes_partial_high(self):
+    def test_poc_yes_partial_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="poc",
@@ -245,7 +246,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_poc_no_total_high(self):
+    def test_poc_no_total_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="poc",
@@ -256,7 +257,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_poc_no_total_medium(self):
+    def test_poc_no_total_medium(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="poc",
@@ -267,7 +268,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "track_star"
         assert decision.outcome.priority.value == "medium"
 
-    def test_poc_no_partial_high(self):
+    def test_poc_no_partial_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="poc",
@@ -278,7 +279,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "track_star"
         assert decision.outcome.priority.value == "medium"
 
-    def test_none_yes_total_high(self):
+    def test_none_yes_total_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="none",
@@ -289,7 +290,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "attend"
         assert decision.outcome.priority.value == "medium"
 
-    def test_none_no_total_high(self):
+    def test_none_no_total_high(self) -> None:
         decision = ssvc.Decision(
             methodology="cisa",
             exploitation="none",
@@ -300,7 +301,7 @@ class TestCISADecisionMatrix:
         assert decision.outcome.action.value == "track_star"
         assert decision.outcome.priority.value == "medium"
 
-    def test_default_track_action(self):
+    def test_default_track_action(self) -> None:
         """Test default action for unmapped paths."""
         decision = ssvc.Decision(
             methodology="cisa",
@@ -316,7 +317,7 @@ class TestCISADecisionMatrix:
 class TestCoordinatorTriageDecisionMatrix:
     """Tests for Coordinator Triage methodology decision patterns."""
 
-    def test_coordinate_high_priority(self):
+    def test_coordinate_high_priority(self) -> None:
         """Test high-priority coordination scenario."""
         decision = ssvc.Decision(
             methodology="coordinator_triage",
@@ -330,7 +331,7 @@ class TestCoordinatorTriageDecisionMatrix:
         assert decision.outcome.action.value == "coordinate"
         assert decision.outcome.priority.value == "high"
 
-    def test_track_medium_priority(self):
+    def test_track_medium_priority(self) -> None:
         """Test medium-priority tracking scenario."""
         decision = ssvc.Decision(
             methodology="coordinator_triage",
@@ -344,7 +345,7 @@ class TestCoordinatorTriageDecisionMatrix:
         assert decision.outcome.action.value == "track"
         assert decision.outcome.priority.value == "medium"
 
-    def test_decline_low_priority(self):
+    def test_decline_low_priority(self) -> None:
         """Test low-priority decline scenario."""
         decision = ssvc.Decision(
             methodology="coordinator_triage",

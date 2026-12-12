@@ -84,7 +84,9 @@ def main() -> int:
         print(f"Error: {e} Did you run coverage first?", file=sys.stderr)
         return 1
 
-    Path(args.output).write_text(TEMPLATE.format(color=color_for(total), total=total))
+    Path(args.output).write_text(
+        TEMPLATE.format(color=color_for(total), total=total), encoding="utf-8"
+    )
     print(f"Saved badge to {args.output}")
     return 0
 

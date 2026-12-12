@@ -7,19 +7,19 @@ A Python implementation of the SSVC framework with plugin support for different 
 """
 
 # Import the new core functionality
-from .core import Decision, list_methodologies, get_methodology_info
+from .core import Decision, get_methodology_info, list_methodologies
 
 # Import legacy classes for backward compatibility (with deprecation warnings)
 from .legacy import (
-    ExploitationLevel,
-    Automatable,
-    TechnicalImpact,
-    MissionWellbeingImpact,
-    DecisionPriority,
     ActionCISA,
-    OutcomeCISA,
-    Methodology,
+    Automatable,
+    DecisionPriority,
+    ExploitationLevel,
     LegacyDecision,
+    Methodology,
+    MissionWellbeingImpact,
+    OutcomeCISA,
+    TechnicalImpact,
 )
 
 # For backward compatibility, expose the old Decision class as well
