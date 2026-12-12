@@ -1,3 +1,4 @@
+# nosec RUFF-S101 -- pytest assertions are the test mechanism
 # SPDX-License-Identifier: MIT
 # Copyright 2024 Christopher Langton
 """
