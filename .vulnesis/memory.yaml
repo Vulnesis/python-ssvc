@@ -1,0 +1,686 @@
+version: "1"
+suppressions:
+    - uuid: c2b93292-992b-47b4-8fec-9fcf5779a4bb
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/containers@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123716
+      is_active: true
+      origin: cli
+    - uuid: 8e6f6104-8133-4595-bcb3-51d0e2890718
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/fix@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123717
+      is_active: true
+      origin: cli
+    - uuid: a7cd3bd9-25a6-413c-8e1f-1331cef1ef3e
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sast/python@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123717
+      is_active: true
+      origin: cli
+    - uuid: 6a5f381d-fa2e-45ef-9733-eaa27013f282
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sca/pip@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123717
+      is_active: true
+      origin: cli
+    - uuid: 2a1f6f8d-d0f1-472d-95de-dd01472ce692
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sca/uv@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123717
+      is_active: true
+      origin: cli
+    - uuid: c8a3b2a1-286c-4046-a2c9-4c01852c1b51
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123718
+      is_active: true
+      origin: cli
+    - uuid: 51ee1323-6223-4c53-a9b5-b794e72b7c85
+      rule_id: LICENSE:copyleft-in-production:pypi:certifi@2026.10.19
+      category: license
+      type: risk_accepted
+      reason: certifi (MPL-2.0, weak copyleft) is a transitive dependency of pip-audit in the optional sec extra, used unmodified for local audits and not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123718
+      is_active: true
+      origin: cli
+    - uuid: 324f857d-1e06-4c5a-bc51-596ab98f5e6b
+      rule_id: LICENSE:non-standard-license:pypi:cachecontrol@0.14.1
+      category: license
+      type: risk_accepted
+      reason: cachecontrol is Apache-2.0; transitive dependency of pip-audit in the optional sec extra, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123718
+      is_active: true
+      origin: cli
+    - uuid: 48653ba0-46d7-43f0-9893-557600d1d49e
+      rule_id: LICENSE:non-standard-license:pypi:colorama@0.4.6
+      category: license
+      type: risk_accepted
+      reason: colorama is BSD-3-Clause; transitive dev dependency, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123719
+      is_active: true
+      origin: cli
+    - uuid: b1023cce-66fd-48ee-aff5-ed99ef1c2270
+      rule_id: LICENSE:non-standard-license:pypi:defusedxml@0.7.1
+      category: license
+      type: risk_accepted
+      reason: defusedxml is PSF-2.0; transitive dependency of pip-audit in the optional sec extra, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123719
+      is_active: true
+      origin: cli
+    - uuid: bb30fddf-dbe0-4624-9898-99ba3a057d47
+      rule_id: LICENSE:non-standard-license:pypi:packaging@24.2
+      category: license
+      type: risk_accepted
+      reason: packaging is Apache-2.0 OR BSD-2-Clause; transitive dev dependency, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123719
+      is_active: true
+      origin: cli
+    - uuid: 5f7d8b29-4892-47ca-92c3-d71ef19d7d14
+      rule_id: LICENSE:non-standard-license:pypi:pip-audit@2.7.3
+      category: license
+      type: risk_accepted
+      reason: pip-audit is Apache-2.0; optional sec extra used for local audits, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123719
+      is_active: true
+      origin: cli
+    - uuid: f0c7f433-bd13-40d8-896a-579a2e894985
+      rule_id: LICENSE:non-standard-license:pypi:webencodings@0.5.1
+      category: license
+      type: risk_accepted
+      reason: webencodings is BSD-3-Clause; transitive dependency of pip-audit in the optional sec extra, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123719
+      is_active: true
+      origin: cli
+    - uuid: 622b45d2-5082-49cd-87c6-41bb4f360e5d
+      rule_id: LICENSE:not-osi-approved:pypi:typing-extensions@4.15.0
+      category: license
+      type: risk_accepted
+      reason: typing-extensions is PSF-2.0, a permissive licence; transitive dev dependency, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123720
+      is_active: true
+      origin: cli
+    - uuid: 94864a74-c23b-429b-aa96-d9f4e5ba33ab
+      rule_id: LICENSE:not-osi-approved:pypi:typing-extensions@4.16.0
+      category: license
+      type: risk_accepted
+      reason: typing-extensions is PSF-2.0, a permissive licence; transitive dev dependency, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123720
+      is_active: true
+      origin: cli
+    - uuid: 6160cb8e-7948-4440-81cd-a55c05745796
+      rule_id: LICENSE:unknown-license:apk:bash@5.2.15-r5
+      category: license
+      type: risk_accepted
+      reason: bash is GPL-3.0-or-later. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123720
+      is_active: true
+      origin: cli
+    - uuid: f509652b-f398-4141-86e5-5364f274e70e
+      rule_id: LICENSE:unknown-license:apk:build-base@0.5-r3
+      category: license
+      type: risk_accepted
+      reason: build-base is an Alpine meta package (MIT). Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123720
+      is_active: true
+      origin: cli
+    - uuid: b8616fd4-5144-42bd-aa4d-5ca0e472b831
+      rule_id: LICENSE:unknown-license:apk:ca-certificates@20261020-r0
+      category: license
+      type: risk_accepted
+      reason: ca-certificates is MPL-2.0 AND MIT. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123720
+      is_active: true
+      origin: cli
+    - uuid: ef12f702-c840-4e7b-87b0-9f8133747b24
+      rule_id: LICENSE:unknown-license:apk:curl@8.12.1-r0
+      category: license
+      type: risk_accepted
+      reason: curl is licensed curl. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123720
+      is_active: true
+      origin: cli
+    - uuid: 7b0e15bf-c8cb-4951-93dc-08e8e3f40aff
+      rule_id: LICENSE:unknown-license:apk:git@2.40.4-r0
+      category: license
+      type: risk_accepted
+      reason: git is GPL-2.0-only. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123721
+      is_active: true
+      origin: cli
+    - uuid: 7244695d-826d-48f0-8d1a-b820bd8d0ad5
+      rule_id: LICENSE:unknown-license:apk:gzip@1.12-r1
+      category: license
+      type: risk_accepted
+      reason: gzip is GPL-3.0-or-later. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123721
+      is_active: true
+      origin: cli
+    - uuid: b37085ae-2e0e-4805-86b3-1411f0b1088c
+      rule_id: LICENSE:unknown-license:apk:jq@1.6-r4
+      category: license
+      type: risk_accepted
+      reason: jq is MIT. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123721
+      is_active: true
+      origin: cli
+    - uuid: b8e564f0-5825-47b1-9479-1ee7c0a01fd3
+      rule_id: LICENSE:unknown-license:apk:libffi-dev@3.4.4-r2
+      category: license
+      type: risk_accepted
+      reason: libffi is MIT. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123721
+      is_active: true
+      origin: cli
+    - uuid: 583e1de3-02bb-4c84-9951-0b3ecd539185
+      rule_id: LICENSE:unknown-license:apk:tar@1.34-r3
+      category: license
+      type: risk_accepted
+      reason: tar is GPL-3.0-or-later. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123721
+      is_active: true
+      origin: cli
+    - uuid: 0f6b099b-3dab-46d3-b1ba-b976db57ba70
+      rule_id: LICENSE:unknown-license:apk:wget@1.21.4-r0
+      category: license
+      type: risk_accepted
+      reason: wget is GPL-3.0-or-later. Dev container only (Containerfile), never shipped with the ssvc package
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123721
+      is_active: true
+      origin: cli
+    - uuid: 49d646cd-ee19-4320-80a4-b0265475608b
+      rule_id: LICENSE:unknown-license:brew:entr@
+      category: license
+      type: risk_accepted
+      reason: entr is ISC; optional local watch tool named in the justfile, not a dependency
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123722
+      is_active: true
+      origin: cli
+    - uuid: 39215bce-d028-4e0b-9e03-6b87d3d342aa
+      rule_id: LICENSE:unknown-license:deb:entr@
+      category: license
+      type: risk_accepted
+      reason: entr is ISC; optional local watch tool named in the justfile, not a dependency
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123722
+      is_active: true
+      origin: cli
+    - uuid: 34aa8b8d-f5c9-4ced-99ab-525393a7a35f
+      rule_id: LICENSE:unknown-license:deb:or@
+      category: license
+      type: false_positive
+      reason: 'Not a package: the word ''or'' in a justfile install hint was parsed as a deb package'
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123722
+      is_active: true
+      origin: cli
+    - uuid: c84cee46-78bd-4caf-9616-2c2d046b7f70
+      rule_id: LICENSE:unknown-license:oci:alpine@3.18
+      category: license
+      type: risk_accepted
+      reason: Alpine base image (MIT for alpine-baselayout, packages under their own licences) for the dev container builder stage, never shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123722
+      is_active: true
+      origin: cli
+    - uuid: a703058b-ad63-4530-8f41-cadf7a1e3526
+      rule_id: LICENSE:unknown-license:oci:cgr.dev/chainguard/python@latest
+      category: license
+      type: risk_accepted
+      reason: Chainguard python image (Apache-2.0 image, PSF-2.0 CPython) for the dev container, never shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123722
+      is_active: true
+      origin: cli
+    - uuid: 1d05fa35-04cc-4ae9-83f9-0e0696b848bb
+      rule_id: LICENSE:unknown-license:pypi:coverage@
+      category: license
+      type: risk_accepted
+      reason: coverage is Apache-2.0; dev tool installed by the justfile, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123723
+      is_active: true
+      origin: cli
+    - uuid: 6e96a6d9-024c-4296-b85d-08b60238f13e
+      rule_id: LICENSE:unknown-license:pypi:mypy@
+      category: license
+      type: risk_accepted
+      reason: mypy is MIT; dev tool installed by the justfile, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123723
+      is_active: true
+      origin: cli
+    - uuid: 5d8fbce3-354c-4072-931c-24b5bfca0054
+      rule_id: LICENSE:unknown-license:pypi:pytest-cov@
+      category: license
+      type: risk_accepted
+      reason: pytest-cov is MIT; test dependency, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123723
+      is_active: true
+      origin: cli
+    - uuid: 32508555-750f-4c96-b417-c11012effb39
+      rule_id: LICENSE:unknown-license:pypi:ruff@
+      category: license
+      type: risk_accepted
+      reason: ruff is MIT; dev tool installed by the justfile, not shipped
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123723
+      is_active: true
+      origin: cli
+    - uuid: fd887830-8d6e-4935-82cb-3991a9561b65
+      rule_id: LICENSE:unknown-license:pypi:ssvc@
+      category: license
+      type: false_positive
+      reason: ssvc is this package, MIT per LICENSE; the justfile reference to its own wheel is not a third-party dependency
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797123723
+      is_active: true
+      origin: cli
+    - uuid: 71a31a5d-a411-4020-a063-878d58b003d3
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124429
+      is_active: true
+      origin: cli
+    - uuid: 6922985c-a207-4629-a8e5-c4c4c13419a0
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/aibom@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124429
+      is_active: true
+      origin: cli
+    - uuid: 6ef4aeb3-81ae-448c-a6b9-aec472b11422
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/aibom@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124430
+      is_active: true
+      origin: cli
+    - uuid: 392a0d9f-3391-41c3-8a8f-14e8b72993bb
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/analyze@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124430
+      is_active: true
+      origin: cli
+    - uuid: e92902f2-1efa-4158-8c5b-49b18caa0808
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/analyze@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124430
+      is_active: true
+      origin: cli
+    - uuid: 5f882df6-a733-4142-b7af-464411bf7c02
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/cbom@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124430
+      is_active: true
+      origin: cli
+    - uuid: 7ccd9a5b-febc-4e9b-a5e8-9d248796e6f5
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/cbom@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124430
+      is_active: true
+      origin: cli
+    - uuid: 6d87e584-4363-4b76-818f-0c5fe42c6710
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/containers@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124431
+      is_active: true
+      origin: cli
+    - uuid: 19fd13dd-45d3-4fea-98ef-03883e094693
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/fix@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124431
+      is_active: true
+      origin: cli
+    - uuid: 92137bae-f3ed-49fb-be04-a36e70473da0
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/gha-upload@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124431
+      is_active: true
+      origin: cli
+    - uuid: 4f7d9f11-094a-4ff2-88eb-b0fdf6b8b102
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/gha-upload@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124431
+      is_active: true
+      origin: cli
+    - uuid: 39175a68-89ac-4bd5-b50b-4c5a3c173ddb
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/license@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124431
+      is_active: true
+      origin: cli
+    - uuid: dff30116-1ac7-4805-835a-030c4cc230ad
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/license@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124431
+      is_active: true
+      origin: cli
+    - uuid: db7cfc5e-586b-4fee-af4a-d8733700bd81
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/sast/python@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124432
+      is_active: true
+      origin: cli
+    - uuid: 35a90389-a706-4b5c-addd-eae8ed391f29
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sast@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124432
+      is_active: true
+      origin: cli
+    - uuid: 1c61abe5-ad98-4cbc-ac32-606d07d79d20
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/sast@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124432
+      is_active: true
+      origin: cli
+    - uuid: 84f85b30-404d-4bfb-9a62-12faaa65b576
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sbom@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124432
+      is_active: true
+      origin: cli
+    - uuid: 32375389-e682-4f09-8c89-5aa2b62fc6fa
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/sbom@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124432
+      is_active: true
+      origin: cli
+    - uuid: 8b28f2dd-f3d4-4aa3-baf3-3e45f0ceb2cc
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/sca/pip@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124432
+      is_active: true
+      origin: cli
+    - uuid: 2455cec7-5c4b-4a47-9dd0-838f4a840622
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/sca/uv@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124433
+      is_active: true
+      origin: cli
+    - uuid: ba6bee68-fe04-4585-9a61-0618d2d4f984
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sca@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124433
+      is_active: true
+      origin: cli
+    - uuid: c886d2f2-e3ed-411b-a13e-34a001522175
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/sca@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124433
+      is_active: true
+      origin: cli
+    - uuid: 33197e83-ba48-40cb-8454-d97b034eebdd
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/secrets@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124433
+      is_active: true
+      origin: cli
+    - uuid: d46c040f-e023-47c1-90fd-cbb24ad02e2c
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/secrets@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124433
+      is_active: true
+      origin: cli
+    - uuid: 2868c563-245a-450f-870d-bd12368c691e
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/tea-release@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with this library
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124433
+      is_active: true
+      origin: cli
+    - uuid: 552ea029-6520-4766-abc8-776a4c720291
+      rule_id: LICENSE:unknown-license:github-actions:vulnesis/cli/tea-release@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is AGPL-3.0-only. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124434
+      is_active: true
+      origin: cli
+    - uuid: cb4f8663-ea2a-4f81-8ada-5ac90b7ded26
+      rule_id: LICENSE:unknown-license:github-actions:actions/attest-build-provenance@v1.4.4
+      category: license
+      type: risk_accepted
+      reason: actions/attest-build-provenance is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124434
+      is_active: true
+      origin: cli
+    - uuid: 4f1abed7-9ea8-45d0-a86f-56246aa1eb2e
+      rule_id: LICENSE:unknown-license:github-actions:actions/checkout@v5.1.0
+      category: license
+      type: risk_accepted
+      reason: actions/checkout is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124434
+      is_active: true
+      origin: cli
+    - uuid: 702c6b8e-0148-495d-9843-ae693928737e
+      rule_id: LICENSE:unknown-license:github-actions:actions/checkout@v7.0.1
+      category: license
+      type: risk_accepted
+      reason: actions/checkout is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124434
+      is_active: true
+      origin: cli
+    - uuid: c6072cdd-9342-4a87-b60c-cf352b5165a8
+      rule_id: LICENSE:unknown-license:github-actions:actions/download-artifact@v8.0.2
+      category: license
+      type: risk_accepted
+      reason: actions/download-artifact is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124434
+      is_active: true
+      origin: cli
+    - uuid: ddb4ab63-a4cb-4fe9-a3b8-c074d8ffd605
+      rule_id: LICENSE:unknown-license:github-actions:actions/setup-go@v6.5.0
+      category: license
+      type: risk_accepted
+      reason: actions/setup-go is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124435
+      is_active: true
+      origin: cli
+    - uuid: 48ca948f-9bf1-46fb-904d-26a35f972cd9
+      rule_id: LICENSE:unknown-license:github-actions:actions/setup-node@v4.4.0
+      category: license
+      type: risk_accepted
+      reason: actions/setup-node is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124435
+      is_active: true
+      origin: cli
+    - uuid: 3ae58430-b778-4019-814d-f0810e3a5c36
+      rule_id: LICENSE:unknown-license:github-actions:actions/upload-artifact@v6.0.0
+      category: license
+      type: risk_accepted
+      reason: actions/upload-artifact is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124435
+      is_active: true
+      origin: cli
+    - uuid: 98aa93dd-c58e-4fc7-9234-cac5fbca2000
+      rule_id: LICENSE:unknown-license:github-actions:anchore/sbom-action@v0.24.0
+      category: license
+      type: risk_accepted
+      reason: anchore/sbom-action is Apache-2.0. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124435
+      is_active: true
+      origin: cli
+    - uuid: 34594c7c-26ac-4f1a-a2ed-fcb57a036f47
+      rule_id: LICENSE:unknown-license:github-actions:anchore/scan-action@v7.4.0
+      category: license
+      type: risk_accepted
+      reason: anchore/scan-action is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124435
+      is_active: true
+      origin: cli
+    - uuid: 199a8178-a829-4696-8a0d-efe3dc13319c
+      rule_id: LICENSE:unknown-license:github-actions:aquasecurity/trivy-action@v0.36.0
+      category: license
+      type: risk_accepted
+      reason: aquasecurity/trivy-action is Apache-2.0. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124435
+      is_active: true
+      origin: cli
+    - uuid: 35308bc8-7134-4721-a3ec-8e1b93c47323
+      rule_id: LICENSE:unknown-license:github-actions:astral-sh/setup-uv@v6.8.0
+      category: license
+      type: risk_accepted
+      reason: astral-sh/setup-uv is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124436
+      is_active: true
+      origin: cli
+    - uuid: 7f03ff1c-a90e-47b2-9c59-5b0219fa24c6
+      rule_id: LICENSE:unknown-license:github-actions:astral-sh/setup-uv@v7.6.0
+      category: license
+      type: risk_accepted
+      reason: astral-sh/setup-uv is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124436
+      is_active: true
+      origin: cli
+    - uuid: bf706176-9a5d-45dd-810f-aaac3f0e933e
+      rule_id: LICENSE:unknown-license:github-actions:google/osv-scanner-action/osv-scanner-action@v2.3.8
+      category: license
+      type: risk_accepted
+      reason: google/osv-scanner-action/osv-scanner-action is Apache-2.0. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124436
+      is_active: true
+      origin: cli
+    - uuid: b43946a1-d6d2-449a-b6e0-1d911034c5c3
+      rule_id: LICENSE:unknown-license:github-actions:google/osv-scanner-action@v2.3.8
+      category: license
+      type: risk_accepted
+      reason: google/osv-scanner-action is Apache-2.0. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124436
+      is_active: true
+      origin: cli
+    - uuid: e6109ab8-dc92-4b91-8586-ff7cef7f1923
+      rule_id: LICENSE:unknown-license:github-actions:tj-actions/verify-changed-files@v19.0.0
+      category: license
+      type: risk_accepted
+      reason: tj-actions/verify-changed-files is MIT. CI action only, not a dependency of the published package; the licence lookup returns UNKNOWN when the job token's GitHub quota is spent
+      repository_full_name: Vulnesis/python-ssvc
+      created_at: 1797124436
+      is_active: true
+      origin: cli

@@ -218,7 +218,7 @@ Each methodology documentation includes:
 - **Priority Mappings** showing how actions map to priority levels
 - **Usage Examples** with comprehensive code samples
 - **Vector String Support** with parameter abbreviations and format
-- **File Integrity Verification** with SHA1 checksums
+- **File Integrity Verification** with SHA-256 checksums
 - **References** to official methodology sources and specifications
 
 ## SSVC Usage

@@ -1,0 +1,31 @@
+# Licence policy for ssvc, an MIT Python library published to PyPI. What
+# matters is what a consumer installs: strong copyleft (including AGPL and
+# SSPL, whose obligations trigger on network use) is high, weak copyleft is
+# low, and development/test dependencies are out of scope because they are
+# never shipped.
+#
+# The scanner also reports the CI actions (the Vulnesis/cli actions), the dev
+# container packages in Containerfile and the tools the justfile installs.
+# None of them are dependencies of the published package, so those findings
+# are accepted per package in .vulnesis/memory.yaml with the real SPDX id and
+# the reason recorded there.
+apiVersion: vulnetix.com/v1
+kind: LicensePolicy
+categories:
+    strong-copyleft:
+        - AGPL-3.0-only
+        - AGPL-3.0-or-later
+        - SSPL-1.0
+severity:
+    permissive: none
+    proprietary: high
+    public-domain: none
+    strong-copyleft: high
+    unknown: medium
+    weak-copyleft: low
+unknown: warn
+scopes:
+    dev: ignore
+    development: ignore
+    optional: ignore
+    test: ignore

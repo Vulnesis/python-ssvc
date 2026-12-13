@@ -9,14 +9,20 @@ Also generates markdown documentation with mermaid diagrams.
 """
 
 import hashlib
-import subprocess
+import logging
+import shutil
+import subprocess  # nosec RUFF-S404 -- runs the ruff and prettier formatters on generated files
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Optional, Union
 
 import yaml
 
 # Emitted at the top of every generated module so it carries the repo licence.
 LICENSE_HEADER = "# SPDX-License-Identifier: MIT\n# Copyright 2024 Christopher Langton\n"
+
+log = logging.getLogger("generate_plugins")
 
 
 class SSVCPluginGenerator:
@@ -25,30 +31,46 @@ class SSVCPluginGenerator:
         self.output_dir = output_dir
         self.docs_dir = docs_dir
 
+    def _generated_path(self, file_path: Path, root: Path) -> str:
+        """Return file_path as a string after checking it is a file under root.
+
+        The formatters only ever run on files this generator just wrote, so a
+        path outside the output directories is a bug, not something to format.
+        """
+        resolved = file_path.resolve()
+        if not resolved.is_relative_to(root.resolve()) or not resolved.is_file():
+            msg = f"refusing to format {file_path}: not a generated file under {root}"
+            raise ValueError(msg)
+        return str(resolved)
+
     def _format_python_code(self, file_path: Path) -> None:
         """Format Python code using ruff."""
+        ruff = shutil.which("ruff")
+        if ruff is None:
+            msg = "ruff is required to format generated plugins; run `uv sync`"
+            raise FileNotFoundError(msg)
+        target = self._generated_path(file_path, self.output_dir)
+        # Fixed argv: a resolved tool path, fixed flags and a checked file path.
+        lint = [ruff, "check", "--fix", target]
+        fmt = [ruff, "format", target]
         try:
-            # First fix lint issues
-            subprocess.run(
-                ["ruff", "check", "--fix", str(file_path)],
-                capture_output=True,
-                check=False,
-            )
-            # Then format
-            subprocess.run(
-                ["ruff", "format", str(file_path)], capture_output=True, check=True
-            )
+            # First fix lint issues, then format
+            subprocess.run(lint, capture_output=True, check=False)  # nosec RUFF-S603 -- fixed argv, generated file only
+            subprocess.run(fmt, capture_output=True, check=True)  # nosec RUFF-S603 -- fixed argv, generated file only
         except subprocess.CalledProcessError as e:
-            print(f"Warning: Failed to format {file_path}: {e}")
+            log.warning("Warning: Failed to format %s: %s", file_path, e)
 
     def _format_markdown_code(self, file_path: Path) -> None:
         """Format Markdown code using prettier if available."""
+        prettier = shutil.which("prettier")
+        if prettier is None:
+            # Prettier not available, skip formatting
+            return
+        argv = [prettier, "--write", self._generated_path(file_path, self.docs_dir)]
         try:
-            subprocess.run(
-                ["prettier", "--write", str(file_path)], capture_output=True, check=True
-            )
-        except (subprocess.CalledProcessError, FileNotFoundError):
-            # Prettier not available or failed, skip formatting
+            subprocess.run(argv, capture_output=True, check=True)  # nosec RUFF-S603 -- fixed argv, generated file only
+        except subprocess.CalledProcessError:
+            # Prettier failed, skip formatting
             pass
 
     def generate_all(self) -> None:
@@ -56,12 +78,12 @@ class SSVCPluginGenerator:
         yaml_files = list(self.yaml_dir.glob("*.yaml"))
 
         for yaml_file in yaml_files:
-            print(f"Processing {yaml_file.name}...")
+            log.info("Processing %s...", yaml_file.name)
             self.generate_plugin(yaml_file)
 
     def generate_plugin(self, yaml_file: Path) -> None:
         """Generate a single plugin from a YAML file."""
-        with open(yaml_file, encoding="utf-8") as f:
+        with yaml_file.open(encoding="utf-8") as f:
             config = yaml.safe_load(f)
 
         plugin_name = yaml_file.stem
@@ -69,35 +91,35 @@ class SSVCPluginGenerator:
         # Generate Python plugin
         python_code = self._generate_python_plugin(config, plugin_name)
         python_file = self.output_dir / f"{plugin_name}.py"
-        with open(python_file, "w", encoding="utf-8") as f:
+        with python_file.open("w", encoding="utf-8") as f:
             f.write(python_code)
 
         # Format the Python file
         self._format_python_code(python_file)
 
         # Calculate checksum for the formatted file
-        with open(python_file, encoding="utf-8") as f:
-            python_checksum = self._calculate_sha1(f.read())
+        with python_file.open(encoding="utf-8") as f:
+            python_checksum = self._calculate_sha256(f.read())
 
         # Generate markdown documentation with checksum
         markdown_code = self._generate_markdown_docs(
             config, plugin_name, python_checksum
         )
         docs_file = self.docs_dir / f"{plugin_name}.md"
-        with open(docs_file, "w", encoding="utf-8") as f:
+        with docs_file.open("w", encoding="utf-8") as f:
             f.write(markdown_code)
 
         # Format the markdown file
         self._format_markdown_code(docs_file)
 
-        print(f"Generated {python_file} and {docs_file}")
-        print(f"Python checksum: {python_checksum}")
+        log.info("Generated %s and %s", python_file, docs_file)
+        log.info("Python checksum: %s", python_checksum)
 
-    def _calculate_sha1(self, content: str) -> str:
-        """Calculate SHA1 checksum of content."""
-        return hashlib.sha1(content.encode("utf-8")).hexdigest()
+    def _calculate_sha256(self, content: str) -> str:
+        """Calculate SHA-256 checksum of content."""
+        return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
-    def _generate_python_plugin(self, config: Dict[str, Any], plugin_name: str) -> str:
+    def _generate_python_plugin(self, config: dict[str, Any], plugin_name: str) -> str:
         """Generate Python plugin code from YAML configuration."""
 
         # Generate enum classes
@@ -118,9 +140,7 @@ class SSVCPluginGenerator:
         vector_methods_code = self._generate_vector_methods(config, plugin_name)
 
         # Add generation metadata
-        from datetime import datetime
-
-        current_date = datetime.now().isoformat()
+        current_date = datetime.now(UTC).isoformat()
         yaml_file_path = f"methodologies/{plugin_name}.yaml"
 
         # Combine all parts
@@ -159,7 +179,7 @@ import re
 
 {vector_methods_code}'''
 
-    def _generate_enums(self, enums: Dict[str, List[str]]) -> str:
+    def _generate_enums(self, enums: dict[str, list[str]]) -> str:
         """Generate enum class definitions."""
         enum_classes = []
 
@@ -181,7 +201,7 @@ import re
         return "\n\n".join(enum_classes)
 
     def _generate_priority_map(
-        self, priority_map: Dict[str, str], enums: Dict[str, List[str]]
+        self, priority_map: dict[str, str], enums: dict[str, list[str]]
     ) -> str:
         """Generate priority mapping dictionary and required enums."""
 
@@ -243,7 +263,7 @@ import re
         self.priority = priority_map[action]
         self.action = action"""
 
-    def _generate_decision_class(self, config: Dict[str, Any], plugin_name: str) -> str:
+    def _generate_decision_class(self, config: dict[str, Any], plugin_name: str) -> str:
         """Generate main decision class."""
 
         class_name = f"Decision{plugin_name.title().replace('_', '')}"
@@ -281,9 +301,9 @@ import re
         constructor_code = f"""class {class_name}:
     def __init__(self, {", ".join(params)}) -> None:
 {chr(10).join(type_conversions)}
-        
+
 {chr(10).join(attributes)}
-        
+
         # Always try to evaluate if we have the minimum required parameters
         if all([{", ".join(validations)}]):
             self.outcome = self.evaluate()
@@ -314,11 +334,11 @@ import re
         return "".join(result)
 
     def _generate_decision_tree_method(
-        self, tree: Dict[str, Any], default_action: str
+        self, tree: dict[str, Any], default_action: str
     ) -> str:
         """Generate decision tree traversal method."""
 
-        def generate_traversal_code(node: Dict[str, Any], depth: int = 2) -> str:
+        def generate_traversal_code(node: dict[str, Any], depth: int = 2) -> str:
             indent_str = "    " * depth
 
             if isinstance(node, str):
@@ -359,13 +379,13 @@ import re
         return f"""    def _traverse_tree(self) -> ActionType:
         \"\"\"Traverse the decision tree to determine the outcome.\"\"\"
 {traversal_code}
-        
+
         # Default action for unmapped paths
         return ActionType.{default_action}"""
 
     def _generate_markdown_docs(
         self,
-        config: Dict[str, Any],
+        config: dict[str, Any],
         plugin_name: str,
         python_checksum: str,
     ) -> str:
@@ -385,9 +405,7 @@ import re
         )
 
         # Add generation metadata
-        from datetime import datetime
-
-        current_date = datetime.now().isoformat()
+        current_date = datetime.now(UTC).isoformat()
         yaml_file_path = f"methodologies/{plugin_name}.yaml"
 
         # Use relative path for consistency
@@ -408,7 +426,7 @@ generatedFiles:
 
 {config["description"]}
 
-**Version:** {config["version"]}  
+**Version:** {config["version"]}
 {f"**Reference:** [{config['url']}]({config['url']})" if config.get("url") else ""}
 
 ## Decision Tree
@@ -439,7 +457,7 @@ print(f"Priority: {{outcome.priority}}")
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -447,13 +465,13 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify Python plugin file
-echo "{python_checksum}  {relative_python_path}" | sha1sum -c
+echo "{python_checksum}  {relative_python_path}" | sha256sum -c
 
 # Verify all generated files using the justfile task
 just verify-checksums
 
-# Verify using actual file checksum  
-sha1sum {relative_python_path}
+# Verify using actual file checksum
+sha256sum {relative_python_path}
 ```
 
 ### Batch Verification
@@ -470,7 +488,7 @@ for doc in docs/*.md; do
         py_path=$(rg -N "path: src/ssvc/plugins/.*\.py" --only-matching "$doc" 2>/dev/null | head -1 | sed 's/path: //' || true)
         py_checksum=$(rg -N "checksum: [a-f0-9]+" --only-matching "$doc" 2>/dev/null | head -1 | sed 's/checksum: //' || true)
         if [[ -n "$py_path" ]] && [[ -n "$py_checksum" ]] && [[ -f "$py_path" ]]; then
-            echo "$py_checksum  $py_path" | sha1sum -c
+            echo "$py_checksum  $py_path" | sha256sum -c
         fi
     fi
 done
@@ -478,7 +496,7 @@ done
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:
 - **Security**: Detecting unauthorized modifications to generated code
-- **Integrity**: Ensuring files match their expected content exactly  
+- **Integrity**: Ensuring files match their expected content exactly
 - **Trust**: Providing cryptographic proof that files are authentic
 - **Debugging**: Confirming file corruption isn't causing unexpected behavior
 - **Compliance**: Meeting security requirements for code integrity verification
@@ -486,7 +504,7 @@ done
 Always verify checksums before deploying or using generated files in production environments.
 """
 
-    def _generate_mermaid_diagram(self, tree: Dict[str, Any]) -> str:
+    def _generate_mermaid_diagram(self, tree: dict[str, Any]) -> str:
         """Generate a proper left-to-right mermaid decision tree diagram showing all paths."""
 
         lines = ["flowchart LR"]
@@ -503,7 +521,7 @@ Always verify checksums before deploying or using generated files in production 
                 return f"{node_type}_{node_counter}"
 
         def traverse_tree(
-            node: Union[str, Dict[str, Any]],
+            node: Union[str, dict[str, Any]],
             parent_id: Optional[str] = None,
             edge_label: Optional[str] = None,
         ) -> str:
@@ -538,7 +556,7 @@ Always verify checksums before deploying or using generated files in production 
 
         return "\n".join(lines)
 
-    def _generate_enum_docs(self, enums: Dict[str, List[str]]) -> str:
+    def _generate_enum_docs(self, enums: dict[str, list[str]]) -> str:
         """Generate documentation for enums."""
 
         docs = []
@@ -551,7 +569,7 @@ Always verify checksums before deploying or using generated files in production 
 
         return "\n".join(docs)
 
-    def _generate_vector_methods(self, config: Dict[str, Any], plugin_name: str) -> str:
+    def _generate_vector_methods(self, config: dict[str, Any], plugin_name: str) -> str:
         """Generate vector string support methods if vectorMetadata is present."""
         if "vectorMetadata" not in config:
             return ""
@@ -613,36 +631,36 @@ Always verify checksums before deploying or using generated files in production 
         """Generate SSVC vector string representation."""
         if not hasattr(self, 'outcome') or not self.outcome:
             self.evaluate()
-        
+
 {chr(10).join(to_vector_params)}
         timestamp = datetime.now().isoformat()
         return f"{prefix}{version}/{vector_segments}/{{timestamp}}/"
-    
+
     @classmethod
     def from_vector(cls, vector_string: str) -> '{class_name}':
         """Parse SSVC vector string to create decision instance."""
         pattern = r'^{prefix}{version}/(.+)/([0-9T:\\-\.Z]+)/?$'
         match = re.match(pattern, vector_string)
-        
+
         if not match:
             raise ValueError(f"Invalid vector string format for {config_name}: {{vector_string}}")
-        
+
         params_string = match.group(1)
         params = {{}}
-        
+
         param_pairs = params_string.split('/')
         for pair in param_pairs:
             if ':' in pair:
                 key, value = pair.split(':', 1)
                 params[key] = value
-        
+
 {chr(10).join(from_vector_validations)}
-        
+
         return cls(
 {chr(10).join(from_vector_params)}
         )'''
 
-    def _generate_vector_docs(self, config: Dict[str, Any], plugin_name: str) -> str:
+    def _generate_vector_docs(self, config: dict[str, Any], plugin_name: str) -> str:
         """Generate vector string documentation if metadata is available."""
         if "vectorMetadata" not in config:
             return ""
@@ -721,6 +739,7 @@ outcome = parsed_decision.evaluate()
 
 def main() -> None:
     """Main entry point for the generator."""
+    logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
 
     # Setup paths
     root_dir = Path(__file__).parent.parent
@@ -734,7 +753,7 @@ def main() -> None:
 
     # Create __init__.py in plugins directory
     init_file = output_dir / "__init__.py"
-    with open(init_file, "w", encoding="utf-8") as f:
+    with init_file.open("w", encoding="utf-8") as f:
         f.write(
             LICENSE_HEADER
             + '"""SSVC Plugins generated from YAML configurations."""\n'
@@ -744,7 +763,7 @@ def main() -> None:
     generator = SSVCPluginGenerator(yaml_dir, output_dir, docs_dir)
     generator.generate_all()
 
-    print("Plugin generation complete!")
+    log.info("Plugin generation complete!")
 
 
 if __name__ == "__main__":
