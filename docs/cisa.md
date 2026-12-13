@@ -6,7 +6,7 @@ lastGenerated: 2025-08-30T00:35:06.003230
 generatedFiles:
   python:
     path: src/ssvc/plugins/cisa.py
-    checksum: e32f64010399e58f253370c7b50ad9bac46be47a
+    checksum: cc0a4573df3f0a74ebd4ef5da09d3699d36ea358f7de4c91584051bcb947521f
 ---
 
 # CISA Decision Model
@@ -166,7 +166,7 @@ outcome = parsed_decision.evaluate()
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -174,13 +174,13 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify Python plugin file
-echo "e32f64010399e58f253370c7b50ad9bac46be47a  src/ssvc/plugins/cisa.py" | sha1sum -c
+echo "cc0a4573df3f0a74ebd4ef5da09d3699d36ea358f7de4c91584051bcb947521f  src/ssvc/plugins/cisa.py" | sha256sum -c
 
 # Verify all generated files using the justfile task
 just verify-checksums
 
 # Verify using actual file checksum  
-sha1sum src/ssvc/plugins/cisa.py
+sha256sum src/ssvc/plugins/cisa.py
 ```
 
 ### Batch Verification
@@ -197,7 +197,7 @@ for doc in docs/*.md; do
         py_path=$(rg -N "path: src/ssvc/plugins/.*\.py" --only-matching "$doc" 2>/dev/null | head -1 | sed 's/path: //' || true)
         py_checksum=$(rg -N "checksum: [a-f0-9]+" --only-matching "$doc" 2>/dev/null | head -1 | sed 's/checksum: //' || true)
         if [[ -n "$py_path" ]] && [[ -n "$py_checksum" ]] && [[ -f "$py_path" ]]; then
-            echo "$py_checksum  $py_path" | sha1sum -c
+            echo "$py_checksum  $py_path" | sha256sum -c
         fi
     fi
 done

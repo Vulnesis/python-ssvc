@@ -116,7 +116,7 @@ verify-checksums:
             py_checksum=$(rg -N "checksum: [a-f0-9]+" --only-matching "$doc" 2>/dev/null | head -1 | sed 's/checksum: //' || true)
             if [ -n "$py_path" ] && [ -n "$py_checksum" ] && [ -f "$py_path" ]; then
                 echo "Verifying $py_path..."
-                if echo "$py_checksum  $py_path" | sha1sum -c --quiet >/dev/null 2>&1; then
+                if echo "$py_checksum  $py_path" | sha256sum -c --quiet >/dev/null 2>&1; then
                     echo -e "${GREEN}$py_path: OK${NC}"
                     ((success_count++))
                 else

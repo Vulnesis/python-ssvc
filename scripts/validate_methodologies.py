@@ -9,12 +9,19 @@ consistency checks to ensure decision tree integrity.
 """
 
 import json
+import logging
 import sys
 from pathlib import Path
-from typing import Dict, List, Set, Union
+from typing import Union
 
 import yaml
-from jsonschema import ValidationError, validate
+from jsonschema import SchemaError, ValidationError, validate
+
+log = logging.getLogger("validate_methodologies")
+
+# Below this share of enum combinations covered by explicit tree paths, warn.
+# Sparse trees that rely on the default action are valid, so the bar is low.
+LOW_COVERAGE_WARN_PERCENT = 25
 
 
 class MethodologyValidator:
@@ -28,16 +35,16 @@ class MethodologyValidator:
             / "methodologies"
             / "schema.json"
         )
-        with open(self.schema_path, encoding="utf-8") as f:
+        with self.schema_path.open(encoding="utf-8") as f:
             self.schema = json.load(f)
 
-    def validate_file(self, file_path: Path) -> Dict[str, Union[bool, List[str]]]:
+    def validate_file(self, file_path: Path) -> dict[str, Union[bool, list[str]]]:
         """Validate a single YAML methodology file."""
         errors = []
 
         try:
             # Load and parse YAML
-            with open(file_path, encoding="utf-8") as f:
+            with file_path.open(encoding="utf-8") as f:
                 content = f.read()
             methodology = yaml.safe_load(content)
 
@@ -56,8 +63,8 @@ class MethodologyValidator:
                     errors.append(
                         f"  Problem value: {e.instance} (type: {type(e.instance).__name__})"
                     )
-            except Exception as e:
-                errors.append(f"Schema validation error: {str(e)}")
+            except SchemaError as e:
+                errors.append(f"Schema validation error: {e!s}")
 
             if not errors:
                 # Additional validation checks
@@ -70,14 +77,14 @@ class MethodologyValidator:
             return {"valid": len(errors) == 0, "errors": errors}
 
         except yaml.YAMLError as e:
-            errors.append(f"Failed to parse YAML: {str(e)}")
+            errors.append(f"Failed to parse YAML: {e!s}")
             return {"valid": False, "errors": errors}
-        except Exception as e:
-            errors.append(f"Unexpected error: {str(e)}")
+        except (OSError, KeyError, TypeError, AttributeError, ValueError) as e:
+            errors.append(f"Unexpected error: {e!s}")
             return {"valid": False, "errors": errors}
 
     def _validate_tree_depth_consistency(
-        self, methodology: Dict, errors: List[str]
+        self, methodology: dict, errors: list[str]
     ) -> None:
         """Ensure all decision paths have consistent depth."""
         depths = self._get_tree_depths(methodology["decisionTree"])
@@ -89,7 +96,7 @@ class MethodologyValidator:
                 "All paths should have the same depth."
             )
 
-    def _get_tree_depths(self, node: Dict, current_depth: int = 0) -> List[int]:
+    def _get_tree_depths(self, node: dict, current_depth: int = 0) -> list[int]:
         """Recursively calculate the depth of all paths in the decision tree."""
         depths = []
 
@@ -103,7 +110,7 @@ class MethodologyValidator:
 
         return depths
 
-    def _validate_enum_usage(self, methodology: Dict, errors: List[str]) -> None:
+    def _validate_enum_usage(self, methodology: dict, errors: list[str]) -> None:
         """Validate that all declared enums are used and all used enums are declared."""
         declared_enums = set(methodology["enums"].keys())
         used_enums = self._get_used_enum_types(methodology["decisionTree"])
@@ -121,7 +128,7 @@ class MethodologyValidator:
             if declared not in used_enums and declared not in meta_enums:
                 errors.append(f"Declared enum type is never used: {declared}")
 
-    def _get_used_enum_types(self, node: Dict) -> Set[str]:
+    def _get_used_enum_types(self, node: dict) -> set[str]:
         """Recursively collect all enum types used in the decision tree."""
         types = {node["type"]}
 
@@ -131,7 +138,7 @@ class MethodologyValidator:
 
         return types
 
-    def _validate_priority_mapping(self, methodology: Dict, errors: List[str]) -> None:
+    def _validate_priority_mapping(self, methodology: dict, errors: list[str]) -> None:
         """Validate that all actions have priority mappings and vice versa."""
         actions = self._get_leaf_actions(methodology["decisionTree"])
         actions.add(methodology["defaultAction"])
@@ -146,7 +153,7 @@ class MethodologyValidator:
             if action not in actions:
                 errors.append(f"Priority mapping exists for unused action: {action}")
 
-    def _get_leaf_actions(self, node: Dict) -> Set[str]:
+    def _get_leaf_actions(self, node: dict) -> set[str]:
         """Recursively collect all leaf actions from the decision tree."""
         actions = set()
 
@@ -158,7 +165,7 @@ class MethodologyValidator:
 
         return actions
 
-    def _validate_action_coverage(self, methodology: Dict, errors: List[str]) -> None:
+    def _validate_action_coverage(self, methodology: dict, errors: list[str]) -> None:
         """Validate decision tree coverage and warn about sparse trees."""
         enum_types = self._get_decision_path(methodology["decisionTree"])
         total_combinations = 1
@@ -175,13 +182,13 @@ class MethodologyValidator:
         )
 
         # Only warn if coverage is extremely low (< 25%) - sparse trees with defaults are valid
-        if coverage_percentage < 25:
-            print(
+        if coverage_percentage < LOW_COVERAGE_WARN_PERCENT:
+            log.warning(
                 f"⚠️  Warning: Very low decision coverage ({coverage_percentage:.1f}%) in {methodology['name']}. "
                 f"Ensure default action handles unmapped cases appropriately."
             )
 
-    def _get_decision_path(self, node: Dict) -> List[str]:
+    def _get_decision_path(self, node: dict) -> list[str]:
         """Get the decision path structure (sequence of enum types)."""
         path = [node["type"]]
 
@@ -194,8 +201,8 @@ class MethodologyValidator:
         return path
 
     def _get_covered_paths(
-        self, node: Dict, current_path: List[str] = None
-    ) -> List[List[str]]:
+        self, node: dict, current_path: list[str] = None
+    ) -> list[list[str]]:
         """Get all explicitly covered decision paths."""
         if current_path is None:
             current_path = []
@@ -212,7 +219,7 @@ class MethodologyValidator:
 
         return paths
 
-    def _validate_vector_metadata(self, methodology: Dict, errors: List[str]) -> None:
+    def _validate_vector_metadata(self, methodology: dict, errors: list[str]) -> None:
         """Validate vector metadata consistency if present."""
         if "vectorMetadata" not in methodology:
             return
@@ -256,6 +263,7 @@ class MethodologyValidator:
 
 def main() -> None:
     """Main validation function."""
+    logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
     validator = MethodologyValidator()
     methodologies_dir = Path(__file__).parent.parent / "src" / "ssvc" / "methodologies"
 
@@ -263,32 +271,32 @@ def main() -> None:
     yaml_files = list(methodologies_dir.glob("*.yaml"))
 
     if not yaml_files:
-        print("No YAML files found in methodologies directory")
+        log.info("No YAML files found in methodologies directory")
         sys.exit(1)
 
     has_errors = False
 
-    print("🔍 Validating SSVC Methodology Files...\n")
+    log.info("🔍 Validating SSVC Methodology Files...\n")
 
     for file_path in yaml_files:
-        print(f"Validating {file_path.name}...")
+        log.info(f"Validating {file_path.name}...")
 
         result = validator.validate_file(file_path)
 
         if result["valid"]:
-            print(f"✅ {file_path.name} is valid\n")
+            log.info(f"✅ {file_path.name} is valid\n")
         else:
-            print(f"❌ {file_path.name} has errors:")
+            log.info(f"❌ {file_path.name} has errors:")
             for error in result["errors"]:
-                print(f"   • {error}")
-            print()
+                log.info(f"   • {error}")
+            log.info("")
             has_errors = True
 
     if has_errors:
-        print("❌ Validation failed. Please fix the errors above.")
+        log.info("❌ Validation failed. Please fix the errors above.")
         sys.exit(1)
     else:
-        print("✅ All methodology files are valid!")
+        log.info("✅ All methodology files are valid!")
 
 
 if __name__ == "__main__":

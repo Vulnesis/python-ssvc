@@ -6,7 +6,7 @@ lastGenerated: 2025-08-30T00:35:05.828988
 generatedFiles:
   python:
     path: src/ssvc/plugins/supplier.py
-    checksum: 571dafe43d4ec7d4591d84544c0d9c3ef95c9b6c
+    checksum: 6257165356217f63d8b8b4b0b17f9b83190f99cccd3d7aa84728ec55c9b7097d
 ---
 
 # Supplier Decision Model
@@ -218,7 +218,7 @@ outcome = parsed_decision.evaluate()
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -226,13 +226,13 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify Python plugin file
-echo "571dafe43d4ec7d4591d84544c0d9c3ef95c9b6c  src/ssvc/plugins/supplier.py" | sha1sum -c
+echo "6257165356217f63d8b8b4b0b17f9b83190f99cccd3d7aa84728ec55c9b7097d  src/ssvc/plugins/supplier.py" | sha256sum -c
 
 # Verify all generated files using the justfile task
 just verify-checksums
 
 # Verify using actual file checksum  
-sha1sum src/ssvc/plugins/supplier.py
+sha256sum src/ssvc/plugins/supplier.py
 ```
 
 ### Batch Verification
@@ -249,7 +249,7 @@ for doc in docs/*.md; do
         py_path=$(rg -N "path: src/ssvc/plugins/.*\.py" --only-matching "$doc" 2>/dev/null | head -1 | sed 's/path: //' || true)
         py_checksum=$(rg -N "checksum: [a-f0-9]+" --only-matching "$doc" 2>/dev/null | head -1 | sed 's/checksum: //' || true)
         if [[ -n "$py_path" ]] && [[ -n "$py_checksum" ]] && [[ -f "$py_path" ]]; then
-            echo "$py_checksum  $py_path" | sha1sum -c
+            echo "$py_checksum  $py_path" | sha256sum -c
         fi
     fi
 done

@@ -8,9 +8,10 @@ This module provides the core functionality for SSVC with a plugin-based archite
 
 import importlib
 import pkgutil
+import re
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Dict, Optional, Type
+from typing import Any, Optional
 
 
 class SSVCPlugin(ABC):
@@ -44,7 +45,7 @@ class PluginRegistry:
     """Registry for managing SSVC plugins."""
 
     def __init__(self) -> None:
-        self._plugins: Dict[str, SSVCPlugin] = {}
+        self._plugins: dict[str, SSVCPlugin] = {}
         self._auto_discover_plugins()
 
     def register(self, plugin: SSVCPlugin) -> None:
@@ -55,7 +56,7 @@ class PluginRegistry:
         """Get a plugin by name."""
         return self._plugins.get(name.lower())
 
-    def list_plugins(self) -> Dict[str, SSVCPlugin]:
+    def list_plugins(self) -> dict[str, SSVCPlugin]:
         """List all registered plugins."""
         return self._plugins.copy()
 
@@ -96,7 +97,7 @@ class PluginRegistry:
 class BuiltinPlugin(SSVCPlugin):
     """Wrapper for built-in plugin modules."""
 
-    def __init__(self, name: str, decision_class: Type, module: Any) -> None:
+    def __init__(self, name: str, decision_class: type, module: Any) -> None:
         self._name = name
         self._decision_class = decision_class
         self._module = module
@@ -136,15 +137,17 @@ class Decision:
         Args:
             methodology: The methodology/plugin to use (default: 'cisa')
             **kwargs: Decision point values specific to the methodology
+
+        Raises:
+            ValueError: If no registered plugin implements the methodology.
         """
         self.methodology = methodology.lower()
         self.plugin = registry.get(self.methodology)
 
         if not self.plugin:
             available = list(registry.list_plugins().keys())
-            raise ValueError(
-                f"Unknown methodology '{methodology}'. Available: {available}"
-            )
+            msg = f"Unknown methodology '{methodology}'. Available: {available}"
+            raise ValueError(msg)
 
         # Create the plugin-specific decision instance
         self._decision_instance = self.plugin.create_decision(**kwargs)
@@ -168,19 +171,17 @@ class Decision:
         if hasattr(self._decision_instance, "to_vector"):
             return self._decision_instance.to_vector()
         else:
-            raise NotImplementedError(
-                f"Vector string generation not supported for methodology: {self.methodology}"
-            )
+            msg = f"Vector string generation not supported for methodology: {self.methodology}"
+            raise NotImplementedError(msg)
 
     @classmethod
     def from_vector(cls, vector_string: str) -> "Decision":
         """Parse SSVC vector string to create decision instance."""
         # Parse the methodology name from vector string
-        import re
-
         match = re.match(r"^([A-Z_]+)v?\d*", vector_string)
         if not match:
-            raise ValueError(f"Invalid vector string format: {vector_string}")
+            msg = f"Invalid vector string format: {vector_string}"
+            raise ValueError(msg)
 
         # Find plugin by matching vector prefix
         for plugin_name, plugin in registry.list_plugins().items():
@@ -198,23 +199,22 @@ class Decision:
                     # This plugin can't parse this vector string, try next
                     continue
 
-        raise ValueError(
-            f"No plugin found that can parse vector string: {vector_string}"
-        )
+        msg = f"No plugin found that can parse vector string: {vector_string}"
+        raise ValueError(msg)
 
     def __getattr__(self, name: str) -> Any:
         """Delegate attribute access to the plugin-specific decision instance."""
         return getattr(self._decision_instance, name)
 
 
-def list_methodologies() -> Dict[str, str]:
+def list_methodologies() -> dict[str, str]:
     """List available methodologies and their descriptions."""
     return {
         name: plugin.description for name, plugin in registry.list_plugins().items()
     }
 
 
-def get_methodology_info(name: str) -> Optional[Dict[str, str]]:
+def get_methodology_info(name: str) -> Optional[dict[str, str]]:
     """Get information about a specific methodology."""
     plugin = registry.get(name)
     if plugin:

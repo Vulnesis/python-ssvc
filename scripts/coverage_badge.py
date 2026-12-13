@@ -17,11 +17,14 @@ Usage: uv run python scripts/coverage_badge.py -o coverage.svg
 
 import argparse
 import io
+import logging
 import sys
 from pathlib import Path
 
 import coverage
 from coverage.results import display_covered
+
+log = logging.getLogger("coverage_badge")
 
 COLORS = [
     (95, "#4c1"),
@@ -72,6 +75,7 @@ def color_for(total: str) -> str:
 
 
 def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     parser.add_argument(
         "-o", dest="output", required=True, help="Path of the SVG to write."
@@ -81,13 +85,13 @@ def main() -> int:
     try:
         total = total_covered()
     except coverage.exceptions.NoDataError as e:
-        print(f"Error: {e} Did you run coverage first?", file=sys.stderr)
+        log.error("Error: %s Did you run coverage first?", e)
         return 1
 
     Path(args.output).write_text(
         TEMPLATE.format(color=color_for(total), total=total), encoding="utf-8"
     )
-    print(f"Saved badge to {args.output}")
+    log.info("Saved badge to %s", args.output)
     return 0
 
 

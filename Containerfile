@@ -1,18 +1,18 @@
 # Use a base image with package manager for development tools
-FROM alpine:3.18 as tool-builder
+FROM alpine:3.18@sha256:de0eb0b3f2a47ba1eb89389859a9bd88b28e82f5826b6969ad604979713c2d4f AS tool-builder
 
 # Install system dependencies
 RUN apk add --no-cache \
-    bash \
-    curl \
-    git \
-    jq \
-    wget \
-    ca-certificates \
-    tar \
-    gzip \
-    build-base \
-    libffi-dev
+    bash=5.2.15-r5 \
+    curl=8.12.1-r0 \
+    git=2.40.4-r0 \
+    jq=1.6-r4 \
+    wget=1.21.4-r0 \
+    ca-certificates=20261020-r0 \
+    tar=1.34-r3 \
+    gzip=1.12-r1 \
+    build-base=0.5-r3 \
+    libffi-dev=3.4.4-r2
 
 # Install just (command runner) using official install script
 RUN curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to /usr/local/bin && \
@@ -39,7 +39,8 @@ RUN export PATH="$HOME/.local/bin:$PATH" && \
     semgrep --version || echo "semgrep version check failed"
 
 # Now use chainguard/python as the final base for better Python support
-FROM cgr.dev/chainguard/python:latest
+# Chainguard only publishes :latest for free images, so the digest is the pin.
+FROM cgr.dev/chainguard/python:latest@sha256:ea8da0eebd0c6105286dfb7e69897f8df87cb49308dfa906ef44600b3dbe5e1f
 
 # Switch to root for setup
 USER root
@@ -79,6 +80,9 @@ RUN mkdir -p /workspace && chown node:node /workspace
 # Switch to node user
 USER node
 WORKDIR /workspace
+
+# Interactive development shell, not a service: nothing to probe.
+HEALTHCHECK NONE
 
 # Expose common development ports
 EXPOSE 3000 5000 8000 8080

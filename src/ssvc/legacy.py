@@ -188,10 +188,14 @@ class LegacyDecision:
 
     def _validate_cisa(self) -> None:
         if not isinstance(self.exploitation, ExploitationLevel):
-            raise AttributeError("ExploitationLevel has not been provided")
+            msg = "ExploitationLevel has not been provided"
+            raise AttributeError(msg)
         if not isinstance(self.automatable, Automatable):
-            raise AttributeError("Automatable has not been provided")
+            msg = "Automatable has not been provided"
+            raise AttributeError(msg)
         if not isinstance(self.technical_impact, TechnicalImpact):
-            raise AttributeError("TechnicalImpact has not been provided")
+            msg = "TechnicalImpact has not been provided"
+            raise AttributeError(msg)
         if not isinstance(self.mission_wellbeing, MissionWellbeingImpact):
-            raise AttributeError("MissionWellbeingImpact has not been provided")
+            msg = "MissionWellbeingImpact has not been provided"
+            raise AttributeError(msg)
