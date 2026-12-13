@@ -1101,9 +1101,7 @@ jobs:
       actions: read
     env:
       VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
-      VULNETIX_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
       VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
-      VULNETIX_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
     steps:
       - uses: actions/checkout@v5.1.0
       - name: Install Vulnesis CLI
